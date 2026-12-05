@@ -1,0 +1,47 @@
+<!-- @dsCard group="Marca" height=860 subtitle="Componente, versões oficiais e submarcas" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<div id="root" class="rdn-root" style="padding:28px;display:flex;flex-direction:column;gap:28px"></div>
+<script>
+var R = window.RDN, h = React.createElement;
+var V = [
+  { src: '/_blob/aab23cf85c49f528ef0454740d5d80dd', bg: '#0b001a', arq: 'Logo Redesign Horizontal - Gradiente.png', fundo: 'Fundo escuro' },
+  { src: '/_blob/7bb236b37257e19801b4f40d6cdd4855', bg: '#0b001a', arq: 'Redesign - horizontal Aro rosa-02.png', fundo: 'Fundo escuro' },
+  { src: '/_blob/1fc532cbdee4dd5ce770cf78cf87d4f7', bg: '#ffffff', arq: 'Logo Redesign - Horizontal Negativo Aro Rosa.png', fundo: 'Fundo claro' }
+];
+var SUB = '/_blob/5d15448e1dee9afaf836ab5f3c250f03';
+function tile(v) {
+  return h('figure', { key: v.src, style: { margin: 0, display: 'flex', flexDirection: 'column', gap: 8 } },
+    h('div', { style: { background: v.bg, border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', height: 112, display: 'grid', placeItems: 'center', padding: '0 16px' } },
+      h('img', { src: v.src, alt: 'Logo Redesign (' + v.arq + ')', style: { display: 'block', maxWidth: '100%', maxHeight: 56, height: 'auto' } })),
+    h('figcaption', { className: 'rdn-hint' }, v.arq + ' · ' + v.fundo));
+}
+function capa(clara) {
+  return h('figure', { style: { margin: 0, display: 'flex', flexDirection: 'column', gap: 8 } },
+    h('div', { style: { background: clara ? '#ffffff' : '#0b001a', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', height: 260, display: 'flex', flexDirection: 'column', overflow: 'hidden' } },
+      h('div', { style: { flex: 1, display: 'grid', placeItems: 'center' } },
+        h('img', { src: clara ? V[2].src : V[0].src, alt: 'Logo Redesign', style: { display: 'block', height: 40, width: 'auto' } })),
+      h('div', { style: { paddingBottom: 15 } },
+        h('div', { style: { background: clara ? '#000000' : 'transparent', padding: '15px 0', display: 'flex', justifyContent: 'center' } },
+          h('img', { src: SUB, alt: 'Submarcas Redesign: RDN Labs, RDN Suricatos, RDN Oficina e RDN Women', style: { display: 'block', height: 72, width: 'auto', maxWidth: '100%' } })))),
+    h('figcaption', { className: 'rdn-hint' }, clara ? 'Capa clara: submarcas sobre tarja preta (#000000) de largura total, 15px acima e abaixo da imagem, 15px da borda inferior' : 'Capa escura: submarcas direto sobre o fundo, centralizadas, 15px da borda inferior'));
+}
+function title(t) { return h('div', { style: { font: 'var(--weight-title) 11px/16px var(--font-sans)', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--ink-subtle)' } }, t); }
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+  title('Componente'),
+  h('div', { style: { display: 'flex', alignItems: 'center', gap: 40, flexWrap: 'wrap' } },
+    h(R.Logo, { variant: 'lockup', height: 36 }),
+    h(R.Logo, { variant: 'lockup', height: 24 }),
+    h(R.Logo, { variant: 'symbol', height: 32 }),
+    h(R.Logo, { variant: 'wordmark', height: 20 })),
+  h('div', { className: 'rdn-hint' }, 'lockup 36 / 24px · symbol (menu recolhido) · wordmark'),
+  title('Versões oficiais'),
+  h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 } }, V.map(tile)),
+  title('Submarcas'),
+  h('div', { className: 'rdn-hint' }, 'Assinatura complementar: não substitui a logo Redesign. Fica abaixo dela, centralizada na parte inferior da capa (tela de login / entrada).'),
+  h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 16 } }, capa(false), capa(true))));
+</script>
+</body>
+</html>

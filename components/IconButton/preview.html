@@ -1,0 +1,16 @@
+<!-- @dsCard group="Ações" height=80 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<div id="root" class="rdn-root" style="padding:20px;display:flex;gap:8px;align-items:center"></div>
+<script>
+var R = window.RDN, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+  h(R.IconButton, { icon: 'bell', label: 'Notificações' }),
+  h(R.IconButton, { icon: 'pencil', label: 'Editar', variant: 'secondary' }),
+  h(R.IconButton, { icon: 'ellipsis', label: 'Mais ações', size: 'sm' }),
+  h(R.IconButton, { icon: 'trash-2', label: 'Excluir', variant: 'secondary', size: 'sm' })));
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!-- @dsCard group="Formulários" height=90 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<div id="root" class="rdn-root" style="padding:24px;display:flex;flex-direction:column;gap:12px"></div>
+<script>
+var R = window.RDN, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+  h(R.Switch, { label: 'Notificações por e-mail', defaultChecked: true }),
+  h(R.Switch, { label: 'Modo compacto' })));
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!-- @dsCard group="Ações" height=170 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<div id="root" class="rdn-root" style="padding:24px;display:flex;flex-direction:column;gap:16px"></div>
+<script>
+var R = window.RDN, h = React.createElement;
+var row = { display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' };
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+  h('div', { style: row },
+    h(R.Button, { variant: 'primary', icon: 'plus' }, 'Nova conta'),
+    h(R.Button, { variant: 'secondary', icon: 'download' }, 'Exportar'),
+    h(R.Button, { variant: 'ghost' }, 'Cancelar'),
+    h(R.Button, { variant: 'danger', icon: 'trash-2' }, 'Excluir')),
+  h('div', { style: row },
+    h(R.Button, { variant: 'primary', size: 'lg', iconRight: 'arrow-right' }, 'Continuar'),
+    h(R.Button, { variant: 'primary', loading: true }, 'Salvando'),
+    h(R.Button, { variant: 'secondary', size: 'sm', icon: 'filter' }, 'Filtros'),
+    h(R.Button, { variant: 'secondary', disabled: true }, 'Desabilitado'))));
+</script>
+</body>
+</html>

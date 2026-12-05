@@ -1,0 +1,20 @@
+<!-- @dsCard group="Marca" height=150 subtitle="Lucide · traço 1.5 · sempre monocromático" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<div id="root" class="rdn-root" style="padding:24px"></div>
+<script>
+var R = window.RDN, h = React.createElement;
+var names = ['house','chart-no-axes-column','wallet','users','folder-kanban','settings','search','bell','calendar','file-text','download','upload','pencil','trash-2','filter','plus','check','x','circle-alert','info','log-out','lock','mail','sun','moon'];
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', null,
+  h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 20, color: 'var(--ink-muted)' } }, names.map(function (n) { return h(R.Icon, { key: n, name: n, size: 20 }); })),
+  h('div', { style: { display: 'flex', gap: 24, alignItems: 'center', marginTop: 20 } },
+    h('span', { style: { color: 'var(--ink)' } }, h(R.Icon, { name: 'house', size: 24 })),
+    h('span', { style: { color: 'var(--ink-muted)' } }, h(R.Icon, { name: 'house', size: 20 })),
+    h('span', { style: { color: 'var(--ink-muted)' } }, h(R.Icon, { name: 'house', size: 16 })),
+    h('span', { style: { color: 'var(--accent-text)' } }, h(R.Icon, { name: 'house', size: 20 })),
+    h('span', { className: 'rdn-hint' }, '24 · 20 · 16 · ativo (herda accent-text)'))));
+</script>
+</body>
+</html>

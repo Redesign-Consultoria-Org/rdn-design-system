@@ -1,0 +1,120 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-28T13:25:00Z"
+  },
+  "title": "RDN-Apps",
+  "namespace": "RDN",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    },
+    {
+      "name": "lucide",
+      "version": "0.460.0",
+      "global": "lucide",
+      "file": "components/lib/lucide.min.js"
+    }
+  ],
+  "sections": {},
+  "groups": [
+    "Logos"
+  ],
+  "assetGroups": {
+    "Logos": {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "redesign-simbolo.png",
+        "redesign-wordmark-branco.png",
+        "redesign-wordmark-grafite.png",
+        "redesign-logo-negativo.png",
+        "redesign-favicon.png",
+        "redesign-logo-original.png",
+        "Logo Redesign Horizontal - Gradiente.png",
+        "Redesign - horizontal Aro rosa-02.png",
+        "Logo Redesign -  Horizontal Negativo Aro Rosa.png",
+        "Submarcas Redesign.png"
+      ],
+      "files": {
+        "redesign-simbolo.png": {
+          "name": "redesign-simbolo.png",
+          "blob": "690ac23d6a746c1c281b63885e39a29d",
+          "size": 87300,
+          "type": "image/png"
+        },
+        "redesign-wordmark-branco.png": {
+          "name": "redesign-wordmark-branco.png",
+          "blob": "b9f75501c628ae4c47c9cec8521e8930",
+          "size": 8943,
+          "type": "image/png"
+        },
+        "redesign-wordmark-grafite.png": {
+          "name": "redesign-wordmark-grafite.png",
+          "blob": "8fba97935152de2a3320ff5b47d00a3b",
+          "size": 8940,
+          "type": "image/png"
+        },
+        "redesign-logo-negativo.png": {
+          "name": "redesign-logo-negativo.png",
+          "blob": "5e03a8da98471fa00eea1185fba389d4",
+          "size": 60106,
+          "type": "image/png"
+        },
+        "redesign-favicon.png": {
+          "name": "redesign-favicon.png",
+          "blob": "c839ad1d3663f8455ec53f4c4d701eb4",
+          "size": 26961,
+          "type": "image/png"
+        },
+        "redesign-logo-original.png": {
+          "name": "redesign-logo-original.png",
+          "blob": "70dabd537176732ade1d4f332b9de5c5",
+          "size": 63735,
+          "type": "image/png"
+        },
+        "Logo~20Redesign~20Horizontal~20-~20Gradiente.png": {
+          "name": "Logo Redesign Horizontal - Gradiente.png",
+          "blob": "aab23cf85c49f528ef0454740d5d80dd",
+          "size": 785437,
+          "type": "image/png"
+        },
+        "Redesign~20-~20horizontal~20Aro~20rosa-02.png": {
+          "name": "Redesign - horizontal Aro rosa-02.png",
+          "blob": "7bb236b37257e19801b4f40d6cdd4855",
+          "size": 25993,
+          "type": "image/png"
+        },
+        "Logo~20Redesign~20-~20~20Horizontal~20Negativo~20Aro~20Rosa.png": {
+          "name": "Logo Redesign -  Horizontal Negativo Aro Rosa.png",
+          "blob": "1fc532cbdee4dd5ce770cf78cf87d4f7",
+          "size": 170305,
+          "type": "image/png"
+        },
+        "Submarcas~20Redesign.png": {
+          "name": "Submarcas Redesign.png",
+          "blob": "5d15448e1dee9afaf836ab5f3c250f03",
+          "size": 1294527,
+          "type": "image/png"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Humberto Palma",
+    "at": "2026-12-02T20:45:00Z",
+    "via": "Claude Code",
+    "note": "Logos oficiais e submarcas nos PNGs originais do marketing; submarcas no pé da tela de login (tarja preta no tema claro)."
+  }
+}

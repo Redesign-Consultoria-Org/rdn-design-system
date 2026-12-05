@@ -1,0 +1,135 @@
+/* RDN-Apps — generated from tokens.json */
+
+:root, [data-theme="dark"] {
+  --brand-roxo: #8400cd;
+  --brand-lilas: #a151f1;
+  --brand-rosa: #e30294;
+  --brand-rosinha: #ff3dbb;
+  --brand-laranja: #fe6d00;
+  --brand-laranjinha: #ffa765;
+  --bg: #0c0b0f;
+  --surface: #131217;
+  --surface-raised: #1b1a21;
+  --surface-hover: #1f1d25;
+  --surface-sunken: #09080b;
+  --surface-deep-purple: #0b001a;
+  --border: #2a2730;
+  --border-control: #6e6878;
+  --ink: #f4f2f7;
+  --ink-muted: #a9a4b3;
+  --ink-subtle: #8a8593;
+  --accent: #8400cd;
+  --accent-hover: #9410e0;
+  --on-accent: #ffffff;
+  --accent-text: #c18cf8;
+  --accent-soft: rgba(161, 81, 241, 0.14);
+  --focus-ring: #c18cf8;
+  --success: #4fd49a;
+  --success-soft: rgba(79, 212, 154, 0.12);
+  --warning: #f0c14b;
+  --warning-soft: rgba(240, 193, 75, 0.12);
+  --danger: #ff7a7a;
+  --danger-soft: rgba(255, 122, 122, 0.12);
+  --danger-solid: #c4282c;
+  --danger-solid-hover: #b3262a;
+  --info: #7fb2ff;
+  --info-soft: rgba(127, 178, 255, 0.12);
+  --data-1: #c18cf8;
+  --data-2: #ff3dbb;
+  --data-3: #fe6d00;
+  --data-4: #ffa765;
+  --data-5: #a151f1;
+  --data-6: #a9a4b3;
+  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-focus: 0 0 0 3px rgba(193, 140, 248, 0.25);
+}
+
+[data-theme="light"] {
+  --bg: #f6f5f8;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-hover: #f1eff4;
+  --surface-sunken: #efedf2;
+  --surface-deep-purple: #ffffff;
+  --border: #e4e1e9;
+  --border-control: #8f8999;
+  --ink: #16131b;
+  --ink-muted: #5c5766;
+  --ink-subtle: #736e7c;
+  --accent: #8400cd;
+  --accent-hover: #6f00ad;
+  --accent-text: #8400cd;
+  --accent-soft: rgba(132, 0, 205, 0.07);
+  --focus-ring: #8400cd;
+  --success: #0d7a4c;
+  --success-soft: rgba(13, 122, 76, 0.08);
+  --warning: #8a5a00;
+  --warning-soft: rgba(138, 90, 0, 0.08);
+  --danger: #c4282c;
+  --danger-soft: rgba(196, 40, 44, 0.07);
+  --info: #1d5fc2;
+  --info-soft: rgba(29, 95, 194, 0.07);
+  --data-1: #8400cd;
+  --data-2: #e30294;
+  --data-3: #c85400;
+  --data-4: #a151f1;
+  --data-5: #ff3dbb;
+  --data-6: #5c5766;
+  --shadow-popover: 0 12px 32px rgba(22, 19, 27, 0.10), 0 1px 3px rgba(22, 19, 27, 0.06);
+  --shadow-focus: 0 0 0 3px rgba(132, 0, 205, 0.15);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 999px;
+  --weight-text: 300;
+  --weight-title: 600;
+  --sidebar-width: 248px;
+  --sidebar-collapsed: 64px;
+  --topbar-height: 56px;
+  --content-max: 1360px;
+  --control-sm: 28px;
+  --control-md: 36px;
+  --control-lg: 44px;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --font-sans: "Averta", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+.display { font-family: var(--font-sans); font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.02em; }
+
+.h1 { font-family: var(--font-sans); font-size: 26px; line-height: 34px; font-weight: 600; letter-spacing: -0.015em; }
+
+.h2 { font-family: var(--font-sans); font-size: 19px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
+
+.h3 { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 600; }
+
+.body { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 300; }
+
+.body-strong { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 600; }
+
+.small { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 300; }
+
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 300; }
+
+.overline { font-family: var(--font-sans); font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; }
+
+.kpi { font-family: var(--font-sans); font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em; }
+
+.mono { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
+
+@font-face { font-family: "Averta"; src: url("fonts/Averta-Light.woff") format("woff"); font-weight: 300; font-style: normal; font-display: swap; }
+
+@font-face { font-family: "Averta"; src: url("fonts/Averta-Semibold.woff") format("woff"); font-weight: 600; font-style: normal; font-display: swap; }

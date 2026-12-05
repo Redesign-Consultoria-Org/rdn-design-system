@@ -1,0 +1,296 @@
+<!-- @dsCard group="Manual do marketing" height=980 width=1240 page=true subtitle="Ajuste valores, veja ao vivo e gere o arquivo .md para o time de desenvolvimento" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Manual de ajustes</title>
+<style>
+  .aj { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 24px; padding: 24px; align-items: start; }
+  .aj-head { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .aj-head h1 { margin: 0; font: var(--weight-title) 26px/34px var(--font-sans); letter-spacing: -0.015em; }
+  .aj-head p { margin: 4px 0 0; color: var(--ink-muted); max-width: 620px; }
+  .aj-head-actions { display: flex; gap: 8px; align-items: center; }
+  .aj-group { margin-bottom: 20px; }
+  .aj-group h3 { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 8px; font: var(--weight-title) 11px/16px var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+  .aj-group h3 span { font-weight: var(--weight-text); letter-spacing: 0; text-transform: none; color: var(--ink-subtle); font-size: 12px; }
+  .aj-rows { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .aj-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 120px 28px; gap: 12px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .aj-row:last-child { border-bottom: 0; }
+  .aj-row.is-changed { background: var(--accent-soft); }
+  .aj-row.is-num { grid-template-columns: minmax(0, 1fr) 160px 28px; }
+  .aj-swatch { position: relative; width: 28px; height: 28px; border-radius: var(--radius-md); border: 1px solid var(--border-control); overflow: hidden; cursor: pointer; }
+  .aj-swatch input { position: absolute; inset: -8px; width: 44px; height: 44px; border: 0; padding: 0; cursor: pointer; opacity: 0; }
+  .aj-name b { display: block; font: var(--weight-title) 13px/18px var(--font-sans); }
+  .aj-name code { font: 400 11px/16px var(--font-mono); color: var(--ink-subtle); }
+  .aj-name small { display: block; font-size: 12px; line-height: 16px; color: var(--ink-subtle); }
+  .aj-val { height: 32px; width: 100%; border: 1px solid var(--border-control); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font: 400 12px/1 var(--font-mono); padding: 0 8px; outline: 0; }
+  .aj-val:focus { border-color: var(--focus-ring); box-shadow: var(--shadow-focus); }
+  .aj-val.is-bad { border-color: var(--danger); }
+  .aj-range { display: flex; align-items: center; gap: 8px; }
+  .aj-range input[type=range] { flex: 1; accent-color: var(--accent); }
+  .aj-range output { width: 44px; text-align: right; font: 500 12px/1 var(--font-mono); color: var(--ink); }
+  .aj-reset { width: 28px; height: 28px; display: grid; place-items: center; border: 0; background: none; color: var(--ink-subtle); border-radius: var(--radius-md); cursor: pointer; visibility: hidden; }
+  .aj-row.is-changed .aj-reset { visibility: visible; }
+  .aj-reset:hover { background: var(--surface-hover); color: var(--ink); }
+  .aj-side { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 16px; }
+  .aj-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .aj-panel-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); font: var(--weight-title) 13px/18px var(--font-sans); }
+  .aj-panel-body { padding: 16px; }
+  .aj-contrast { display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+  .aj-contrast div { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--ink-muted); }
+  .aj-contrast b { font: 600 12px/1 var(--font-mono); display: inline-flex; align-items: center; gap: 4px; }
+  .aj-ok { color: var(--success); } .aj-bad { color: var(--danger); }
+  .aj-out { width: 100%; height: 220px; resize: vertical; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--ink-muted); font: 400 11px/16px var(--font-mono); padding: 10px; box-sizing: border-box; }
+  .aj-note { font-size: 12px; line-height: 18px; color: var(--ink-subtle); }
+  .aj-sample { overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--bg); }
+  .aj-sample .rdn-sidebar { height: auto; }
+</style>
+</head>
+<body>
+<div class="rdn-root aj">
+  <div class="aj-head">
+    <div>
+      <h1>Manual de ajustes</h1>
+      <p>Altere cores e medidas, confira o resultado ao vivo nos dois temas e gere o arquivo <b>.md</b> com tudo o que mudou para o time de desenvolvimento aplicar no Git. Nada é salvo aqui: o arquivo é o registro.</p>
+    </div>
+    <div class="aj-head-actions" id="head-actions"></div>
+  </div>
+  <div id="groups"></div>
+  <div class="aj-side">
+    <div class="aj-panel">
+      <div class="aj-panel-head"><span>Prévia ao vivo</span><span id="theme-slot"></span></div>
+      <div class="aj-panel-body" style="padding:12px"><div class="aj-sample" id="sample"></div></div>
+    </div>
+    <div class="aj-panel">
+      <div class="aj-panel-head"><span>Contraste (tema atual)</span></div>
+      <div class="aj-panel-body"><div class="aj-contrast" id="contrast"></div></div>
+    </div>
+    <div class="aj-panel">
+      <div class="aj-panel-head"><span>Arquivo de ajustes</span><span id="count" class="rdn-badge">0 ajustes</span></div>
+      <div class="aj-panel-body" style="display:flex;flex-direction:column;gap:10px">
+        <div id="who"></div>
+        <textarea id="obs" class="aj-val" style="height:64px;padding:8px;font-family:var(--font-sans);font-size:13px;line-height:18px" placeholder="Observações para o time (opcional)"></textarea>
+        <div style="display:flex;gap:8px" id="out-actions"></div>
+        <textarea id="out" class="aj-out" readonly></textarea>
+        <div class="aj-note">Imagens (logos, fotos): não entram neste arquivo. Para trocar, envie o novo arquivo com <b>exatamente o mesmo nome</b> (ex.: <code>redesign-simbolo.png</code>).</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+var R = window.RDN, h = React.createElement;
+
+var GROUPS = [
+  { title: "Cores da marca", hint: "valem nos dois temas", scope: "both", type: "color", items: [
+    ["brand-roxo", "Roxo", "Degradê da marca. O botão principal usa 'Ação principal' abaixo."],
+    ["brand-lilas", "Lilás", "Gráficos e detalhes."],
+    ["brand-rosa", "Rosa", "Degradê e gráficos."],
+    ["brand-rosinha", "Rosinha", "Gráficos no tema escuro."],
+    ["brand-laranja", "Laranja", "Degradê e gráficos."],
+    ["brand-laranjinha", "Laranjinha", "Gráficos no tema escuro."] ] },
+  { title: "Fundo, texto e ação", hint: "valem só no tema que está na tela", scope: "theme", type: "color", items: [
+    ["bg", "Fundo da página", "Atrás de menu, cards e tabelas."],
+    ["surface", "Superfície", "Menu lateral, topo, cards, tabelas, campos."],
+    ["border", "Linhas finas", "Divisórias e contorno de cards."],
+    ["ink", "Texto principal", "Títulos, textos e ícones principais."],
+    ["ink-muted", "Texto secundário", "Rótulos, menu em repouso."],
+    ["accent", "Ação principal", "Fundo do botão principal, checkbox e switch ligados."],
+    ["accent-text", "Roxo de texto", "Item ativo do menu, aba ativa, links."] ] },
+  { title: "Status", hint: "valem só no tema que está na tela", scope: "theme", type: "color", items: [
+    ["success", "Sucesso", "Pago, concluído."],
+    ["warning", "Atenção", "Vence hoje, pendente."],
+    ["danger", "Erro", "Atrasado, campo inválido."],
+    ["info", "Informação", "Avisos neutros."] ] },
+  { title: "Espaçamentos e cantos", hint: "valem nos dois temas", scope: "both", type: "px", items: [
+    ["space-3", "Espaço pequeno", "Dentro de campos e itens de menu.", 4, 24],
+    ["space-4", "Espaço médio", "Entre campos e em células de tabela.", 8, 32],
+    ["space-5", "Respiro dos cards", "Padding interno dos cards.", 8, 40],
+    ["space-6", "Distância entre cards", "Gap entre blocos da página.", 12, 48],
+    ["radius-md", "Canto de botões e campos", "Botões, campos, itens de menu.", 0, 16],
+    ["radius-lg", "Canto de cards", "Cards, tabelas, menus.", 0, 20],
+    ["sidebar-width", "Largura do menu lateral", "Menu aberto.", 200, 320] ] }
+];
+var ALL = {}; GROUPS.forEach(function (g) { g.items.forEach(function (it) { ALL[it[0]] = { label: it[1], where: it[2], scope: g.scope, type: g.type, group: g.title, min: it[3], max: it[4] }; }); });
+
+function probe(theme) { var d = document.createElement("div"); d.setAttribute("data-theme", theme); d.style.display = "none"; document.body.appendChild(d); return d; }
+var P = { dark: probe("dark"), light: probe("light") };
+function toHex(v) {
+  v = String(v).trim(); if (/^#[0-9a-f]{6}$/i.test(v)) return v.toLowerCase();
+  if (/^#[0-9a-f]{3}$/i.test(v)) return ("#" + v[1] + v[1] + v[2] + v[2] + v[3] + v[3]).toLowerCase();
+  var m = v.match(/rgba?\(([^)]+)\)/); if (m) { var p = m[1].split(/[ ,]+/).map(Number); return "#" + p.slice(0, 3).map(function (n) { return ("0" + Math.round(n).toString(16)).slice(-2); }).join(""); }
+  return v;
+}
+function read(theme, name) { return getComputedStyle(P[theme]).getPropertyValue("--" + name).trim(); }
+var ORIG = {}; Object.keys(ALL).forEach(function (n) { var t = ALL[n].type; ORIG[n] = { dark: t === "color" ? toHex(read("dark", n)) : read("dark", n), light: t === "color" ? toHex(read("light", n)) : read("light", n) }; });
+var CHG = {}; // name -> {dark?, light?} (scope both => both keys)
+
+var styleEl = document.createElement("style"); document.head.appendChild(styleEl);
+function curTheme() { return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+function value(name, theme) { return (CHG[name] && CHG[name][theme] != null) ? CHG[name][theme] : ORIG[name][theme]; }
+function applyCss() {
+  var both = [], dark = [], light = [];
+  Object.keys(CHG).forEach(function (n) {
+    if (ALL[n].scope === "both") both.push("--" + n + ":" + CHG[n].dark + ";");
+    else { if (CHG[n].dark != null) dark.push("--" + n + ":" + CHG[n].dark + ";"); if (CHG[n].light != null) light.push("--" + n + ":" + CHG[n].light + ";"); }
+  });
+  styleEl.textContent = "html:root{" + both.join("") + "} html[data-theme=\"dark\"]{" + dark.join("") + "} html[data-theme=\"light\"]{" + light.join("") + "}";
+}
+function setVal(name, v) {
+  var s = ALL[name], th = curTheme();
+  if (!CHG[name]) CHG[name] = {};
+  if (s.scope === "both") { CHG[name].dark = v; CHG[name].light = v; if (v === ORIG[name].dark) delete CHG[name]; }
+  else { CHG[name][th] = v; if (v === ORIG[name][th]) delete CHG[name][th]; if (CHG[name].dark == null && CHG[name].light == null) delete CHG[name]; }
+  applyCss(); refresh();
+}
+function resetVal(name) {
+  var s = ALL[name], th = curTheme();
+  if (!CHG[name]) return;
+  if (s.scope === "both") delete CHG[name]; else { delete CHG[name][th]; if (CHG[name].dark == null && CHG[name].light == null) delete CHG[name]; }
+  applyCss(); refresh();
+}
+
+/* ---- editor ---- */
+var rows = {};
+var groupsEl = document.getElementById("groups");
+GROUPS.forEach(function (g) {
+  var box = document.createElement("div"); box.className = "aj-group";
+  box.innerHTML = "<h3>" + g.title + "<span>" + g.hint + "</span></h3>";
+  var list = document.createElement("div"); list.className = "aj-rows";
+  g.items.forEach(function (it) {
+    var n = it[0], row = document.createElement("div");
+    row.className = "aj-row" + (g.type === "px" ? " is-num" : "");
+    var name = '<div class="aj-name"><b>' + it[1] + '</b><code>' + n + '</code><small>' + it[2] + '</small></div>';
+    var reset = '<button class="aj-reset" title="Voltar ao valor original" aria-label="Voltar ao valor original"></button>';
+    if (g.type === "color") {
+      row.innerHTML = '<label class="aj-swatch"><input type="color" aria-label="' + it[1] + '"></label>' + name + '<input class="aj-val" spellcheck="false" aria-label="Valor hexadecimal de ' + it[1] + '">' + reset;
+      var pick = row.querySelector("input[type=color]"), txt = row.querySelector(".aj-val");
+      pick.addEventListener("input", function () { setVal(n, pick.value.toLowerCase()); });
+      txt.addEventListener("change", function () { var v = txt.value.trim().toLowerCase(); if (v[0] !== "#") v = "#" + v; var ok = /^#[0-9a-f]{6}$/.test(v); txt.classList.toggle("is-bad", !ok); if (ok) setVal(n, v); });
+    } else {
+      row.innerHTML = name + '<div class="aj-range"><input type="range" min="' + it[3] + '" max="' + it[4] + '" step="1" aria-label="' + it[1] + '"><output></output></div>' + reset;
+      var rg = row.querySelector("input[type=range]");
+      rg.addEventListener("input", function () { setVal(n, rg.value + "px"); });
+    }
+    var rb = row.querySelector(".aj-reset");
+    ReactDOM.createRoot(rb).render(h(R.Icon, { name: "rotate-ccw", size: 14 }));
+    rb.addEventListener("click", function () { resetVal(n); });
+    rows[n] = row; list.appendChild(row);
+  });
+  box.appendChild(list); groupsEl.appendChild(box);
+});
+
+/* ---- contrast ---- */
+function lum(hex) { var c = [1, 3, 5].map(function (i) { var v = parseInt(hex.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+function refreshContrast() {
+  var th = curTheme(), on = "#ffffff";
+  var pairs = [
+    ["Texto principal sobre superfície", value("ink", th), value("surface", th), 4.5],
+    ["Texto secundário sobre superfície", value("ink-muted", th), value("surface", th), 4.5],
+    ["Texto principal sobre fundo", value("ink", th), value("bg", th), 4.5],
+    ["Roxo de texto sobre superfície", value("accent-text", th), value("surface", th), 4.5],
+    ["Texto branco no botão principal", on, value("accent", th), 4.5],
+    ["Erro sobre superfície", value("danger", th), value("surface", th), 4.5],
+    ["Sucesso sobre superfície", value("success", th), value("surface", th), 4.5]
+  ];
+  var el = document.getElementById("contrast"); el.innerHTML = "";
+  pairs.forEach(function (p) {
+    var r = ratio(p[1], p[2]), ok = r >= p[3];
+    var d = document.createElement("div");
+    d.innerHTML = "<span>" + p[0] + "</span><b class='" + (ok ? "aj-ok" : "aj-bad") + "'>" + r.toFixed(1) + ":1 " + (ok ? "ok" : "baixo") + "</b>";
+    el.appendChild(d);
+  });
+  var n = document.createElement("div"); n.className = "aj-note"; n.style.display = "block";
+  n.textContent = "Mínimo 4.5:1 para texto. Abaixo disso o texto fica difícil de ler: ajuste antes de enviar.";
+  el.appendChild(n);
+}
+
+/* ---- markdown ---- */
+var whoVal = "";
+function fmtDate() { var d = new Date(); return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear(); }
+function buildMd() {
+  var names = Object.keys(CHG);
+  var lines = ["# Ajustes no Design System RDN-Apps", "", "- **Enviado por:** " + (whoVal || "(informe seu nome)"), "- **Data:** " + fmtDate(), "- **Total de ajustes:** " + names.length, ""];
+  if (!names.length) { lines.push("_Nenhum ajuste feito._"); return lines.join("\n"); }
+  var byGroup = {};
+  names.forEach(function (n) { (byGroup[ALL[n].group] = byGroup[ALL[n].group] || []).push(n); });
+  GROUPS.forEach(function (g) {
+    var list = byGroup[g.title]; if (!list) return;
+    lines.push("## " + g.title, "", "| O quê | Token | Tema | Antes | Depois | Onde aparece |", "| --- | --- | --- | --- | --- | --- |");
+    list.forEach(function (n) {
+      var s = ALL[n];
+      var ths = s.scope === "both" ? ["ambos"] : ["dark", "light"].filter(function (t) { return CHG[n][t] != null; });
+      ths.forEach(function (t) {
+        var key = t === "ambos" ? "dark" : t;
+        lines.push("| " + s.label + " | `" + n + "` | " + (t === "ambos" ? "Escuro e claro" : t === "dark" ? "Escuro" : "Claro") + " | `" + ORIG[n][key] + "` | `" + CHG[n][key] + "` | " + s.where + " |");
+      });
+    });
+    lines.push("");
+  });
+  var obs = document.getElementById("obs").value.trim();
+  if (obs) lines.push("## Observações", "", obs, "");
+  lines.push("## Para o time de desenvolvimento", "", "Aplicar em `project/tokens.json`: em cada token abaixo, trocar o `value` (tokens de cor por tema: `value.dark` / `value.light`).", "", "```json");
+  var patch = {};
+  names.forEach(function (n) { patch[n] = ALL[n].scope === "both" ? CHG[n].dark : Object.assign({}, CHG[n]); });
+  lines.push(JSON.stringify(patch, null, 2), "```", "");
+  lines.push("_Imagens não entram neste arquivo: para trocar uma imagem, envie o arquivo novo com o mesmo nome do atual._");
+  return lines.join("\n");
+}
+function refresh() {
+  var th = curTheme();
+  Object.keys(rows).forEach(function (n) {
+    var row = rows[n], v = value(n, th), changed = !!(CHG[n] && (ALL[n].scope === "both" || CHG[n][th] != null));
+    row.classList.toggle("is-changed", changed);
+    var pick = row.querySelector("input[type=color]");
+    if (pick) { pick.value = v; row.querySelector(".aj-swatch").style.background = v; var t = row.querySelector(".aj-val"); if (document.activeElement !== t) { t.value = v; t.classList.remove("is-bad"); } }
+    var rg = row.querySelector("input[type=range]");
+    if (rg) { rg.value = parseInt(v, 10); row.querySelector("output").textContent = v; }
+  });
+  var c = Object.keys(CHG).length;
+  var cnt = document.getElementById("count"); cnt.textContent = c + (c === 1 ? " ajuste" : " ajustes"); cnt.className = "rdn-badge" + (c ? " rdn-badge-accent" : "");
+  document.getElementById("out").value = buildMd();
+  refreshContrast();
+}
+document.getElementById("obs").addEventListener("input", function () { document.getElementById("out").value = buildMd(); });
+new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+function download() {
+  var md = buildMd(), d = new Date();
+  var name = "ajustes-rdn-apps-" + d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + ".md";
+  try { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); } catch (e) { copy(); }
+}
+function copy() {
+  var t = document.getElementById("out");
+  try { navigator.clipboard.writeText(t.value).then(function () { flash("Copiado"); }, fallback); } catch (e) { fallback(); }
+  function fallback() { t.select(); try { document.execCommand("copy"); flash("Copiado"); } catch (e) { flash("Selecione o texto e copie"); } }
+}
+var flashSet = null;
+function flash(msg) { if (flashSet) flashSet(msg); setTimeout(function () { if (flashSet) flashSet(null); }, 1600); }
+function OutActions() {
+  var s = React.useState(null); flashSet = s[1];
+  return h(React.Fragment, null,
+    h(R.Button, { variant: "primary", icon: "download", onClick: download }, "Baixar .md"),
+    h(R.Button, { icon: s[0] ? "check" : "copy", onClick: copy }, s[0] || "Copiar texto"));
+}
+ReactDOM.createRoot(document.getElementById("out-actions")).render(h(OutActions));
+ReactDOM.createRoot(document.getElementById("who")).render(h(R.Input, { placeholder: "Seu nome", icon: "user", onChange: function (e) { whoVal = e.target.value; document.getElementById("out").value = buildMd(); } }));
+ReactDOM.createRoot(document.getElementById("head-actions")).render(h(React.Fragment, null,
+  h(R.Button, { variant: "ghost", icon: "rotate-ccw", onClick: function () { CHG = {}; applyCss(); refresh(); } }, "Desfazer tudo"),
+  h(R.ThemeToggle, null)));
+ReactDOM.createRoot(document.getElementById("theme-slot")).render(h("span", { className: "rdn-hint" }, "use o sol/lua no topo"));
+
+/* ---- sample ---- */
+var NAV = [{ section: "Operação" }, { id: "painel", label: "Painel", icon: "chart-no-axes-column" }, { id: "fin", label: "Financeiro", icon: "wallet", children: [{ id: "pagar", label: "Contas a pagar" }, { id: "receber", label: "Contas a receber" }] }];
+ReactDOM.createRoot(document.getElementById("sample")).render(h("div", { style: { display: "flex" } },
+  h("div", { style: { width: 180, flex: "none" } }, h(R.Sidebar, { items: NAV, activeId: "pagar", className: "aj-mini" })),
+  h("div", { style: { flex: 1, minWidth: 0, padding: "var(--space-4)", display: "flex", flexDirection: "column", gap: "var(--space-4)" } },
+    h("div", { style: { font: "600 17px/24px var(--font-sans)" } }, "Contas a pagar"),
+    h(R.KpiCard, { label: "A pagar", value: "R$ 284 mil", delta: "+8%", hint: "mês" }),
+    h("div", { style: { display: "flex", gap: 6, flexWrap: "wrap" } }, h(R.Badge, { tone: "success", dot: true }, "Pago"), h(R.Badge, { tone: "warning", dot: true }, "Hoje"), h(R.Badge, { tone: "danger", dot: true }, "Atraso")),
+    h(R.Input, { placeholder: "Campo de texto", size: "sm" }),
+    h("div", { style: { display: "flex", gap: 6 } }, h(R.Button, { variant: "primary", size: "sm" }, "Salvar"), h(R.Button, { size: "sm" }, "Cancelar")),
+    h("div", { className: "rdn-gradient-line", style: { borderRadius: 2 } }))));
+document.getElementById("sample").querySelector || 0;
+var mini = document.createElement("style"); mini.textContent = ".aj-sample .rdn-sidebar{width:180px} .aj-sample .rdn-sidebar-head{display:none}"; document.head.appendChild(mini);
+refresh();
+</script>
+</body>
+</html>

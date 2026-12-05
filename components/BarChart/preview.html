@@ -1,0 +1,15 @@
+<!-- @dsCard group="Dados" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<div id="root" class="rdn-root" style="padding:24px;max-width:720px"></div>
+<script>
+var R = window.RDN, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(R.BarChart, {
+  labels: ['Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov'],
+  series: [{ name: 'Previsto', data: [42000, 46000, 44000, 51000, 49000, 56000] }, { name: 'Realizado', data: [39000, 47000, 41000, 53000, 50000, 48000] }],
+  formatValue: function (v) { return 'R$ ' + v.toLocaleString('pt-BR'); } }));
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!-- @dsCard group="Navegação" height=620 subtitle="Aberta e recolhida (passe o mouse em Financeiro)" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<div id="root" class="rdn-root" style="display:flex;gap:120px;height:600px;padding:10px 0 10px 10px"></div>
+<script>
+var R = window.RDN, h = React.createElement;
+var NAV = [
+  { section: "Visão geral" },
+  { id: "inicio", label: "Início", icon: "house" },
+  { id: "painel", label: "Painel", icon: "chart-no-axes-column" },
+  { section: "Operação" },
+  { id: "financeiro", label: "Financeiro", icon: "wallet", children: [
+    { id: "pagar", label: "Contas a pagar", badge: 12 },
+    { id: "receber", label: "Contas a receber" },
+    { id: "fluxo", label: "Fluxo de caixa" } ] },
+  { id: "clientes", label: "Clientes", icon: "users", children: [
+    { id: "carteira", label: "Carteira" },
+    { id: "contratos", label: "Contratos" } ] },
+  { id: "projetos", label: "Projetos", icon: "folder-kanban", badge: 3 },
+  { section: "Sistema" },
+  { id: "config", label: "Configurações", icon: "settings" }
+];
+
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+  h(R.Sidebar, { items: NAV, activeId: 'pagar', appName: 'Financeiro', appTag: 'Interno', footer: h(R.Button, { variant: 'ghost', icon: 'circle-help', block: true, style: { justifyContent: 'flex-start' } }, 'Ajuda') }),
+  h(R.Sidebar, { items: NAV, activeId: 'pagar', collapsed: true })));
+</script>
+</body>
+</html>

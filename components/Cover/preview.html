@@ -1,0 +1,44 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Capa</title>
+<style>
+  html, body { margin: 0; background: var(--bg); }
+  .cv { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--bg); font-family: var(--font-sans); }
+  .cv svg { position: absolute; inset: 0; }
+  .roxo { fill: var(--brand-roxo); }
+  .rosa { fill: var(--brand-rosa); }
+  .laranja { fill: var(--brand-laranja); }
+  .lilas { fill: var(--brand-lilas); }
+  .blk { rx: var(--radius-lg); ry: var(--radius-lg); }
+  .ring { fill: none; stroke: var(--bg); stroke-width: 2; }
+  .cv-text { position: absolute; left: 40px; bottom: 36px; max-width: 440px; }
+  .cv-name { margin: 0; font: var(--weight-title) 88px/0.95 var(--font-sans); letter-spacing: -0.03em; color: var(--ink); }
+  .cv-tag { margin: 14px 0 0; font: var(--weight-text) 14px/20px var(--font-sans); color: var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cv">
+  <!--
+    blocks: brand-roxo 192×208 (space-12×4 by space-8×6.5, bleeds top) · brand-rosa 112×128 · brand-laranja 120×88 (bleeds top/right) · brand-lilas 240×72; corners radius-lg
+    arrangement: one tall roxo slab with satellites stepping right and down, gaps space-2 (8px)
+    pattern: literal motif — the head circle of the Redesign symbol as four concentric rings cut from the roxo slab (ground colour), because the mark is drawn in round loops
+    steps & radii: space-2 gaps, rings at space-8 / space-12 / 64 / 80 px radius, radius-lg corners
+  -->
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <rect class="roxo blk" x="520" y="-8" width="192" height="216"/>
+    <rect class="rosa blk" x="720" y="-8" width="112" height="136"/>
+    <rect class="laranja blk" x="840" y="-8" width="128" height="96"/>
+    <rect class="lilas blk" x="720" y="136" width="248" height="72"/>
+    <circle class="ring" cx="616" cy="100" r="32"/>
+    <circle class="ring" cx="616" cy="100" r="48"/>
+    <circle class="ring" cx="616" cy="100" r="64"/>
+    <circle class="ring" cx="616" cy="100" r="80"/>
+  </svg>
+  <div class="cv-text">
+    <h1 class="cv-name">RDN-Apps</h1>
+    <p class="cv-tag">O padrão visual de todos os apps Redesign.</p>
+  </div>
+</div>
+</body>
+</html>

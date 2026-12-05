@@ -1,0 +1,14 @@
+<!-- @dsCard group="Navegação" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<div id="root" class="rdn-root" style="display:flex;flex-direction:column;gap:16px;padding:10px 0"></div>
+<script>
+var R = window.RDN, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+  h(R.Topbar, { onToggleSidebar: function () {}, breadcrumbs: [{ label: 'Financeiro' }, { label: 'Contas a pagar' }], user: { name: 'Ana Souza', role: 'Financeiro' }, actions: h(R.IconButton, { icon: 'bell', label: 'Notificações' }) }),
+  h(R.Topbar, { showLogo: true, search: false, user: { name: 'Cliente Exemplo', role: 'Portal do cliente' } })));
+</script>
+</body>
+</html>

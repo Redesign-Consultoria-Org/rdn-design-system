@@ -1,0 +1,15 @@
+<!-- @dsCard group="Dados" height=170 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<div id="root" class="rdn-root" style="padding:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px"></div>
+<script>
+var R = window.RDN, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null,
+  h(R.KpiCard, { label: 'A pagar no mês', value: 'R$ 284.930', delta: '+8,2%', hint: 'vs. outubro', icon: 'wallet', spark: [12, 14, 13, 17, 16, 19, 22] }),
+  h(R.KpiCard, { label: 'Em atraso', value: 'R$ 12.410', delta: '-31%', trend: 'down', hint: 'vs. outubro', icon: 'clock-alert', spark: [9, 8, 9, 6, 5, 4, 3] }),
+  h(R.KpiCard, { label: 'Fornecedores ativos', value: '148', delta: '0%', trend: 'flat', hint: 'sem mudança', icon: 'users' })));
+</script>
+</body>
+</html>

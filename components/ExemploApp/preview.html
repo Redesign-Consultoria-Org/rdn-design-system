@@ -1,0 +1,123 @@
+<!-- @dsCard group="Páginas" height=860 width=1440 page=true subtitle="Um app completo montado só com o sistema: navegue pelo menu, recolha a sidebar, troque o tema" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Exemplo de app</title>
+<style>
+  html, body, #root { height: 100%; }
+  .ex-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); }
+  .ex-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-6); margin-bottom: var(--space-6); }
+  .ex-list { display: flex; flex-direction: column; }
+  .ex-list-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .ex-list-row:last-child { border-bottom: 0; }
+  .ex-list-row b { font-weight: var(--weight-title); display: block; }
+  .ex-list-row small { color: var(--ink-subtle); font-size: 12px; }
+  .ex-list-row .ex-v { margin-left: auto; text-align: right; }
+  .ex-ico { width: 32px; height: 32px; border-radius: var(--radius-md); display: grid; place-items: center; background: var(--surface-hover); color: var(--ink-muted); flex: none; }
+  .ex-filters { display: flex; gap: var(--space-2); align-items: center; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); }
+  .ex-empty { padding: var(--space-12) 0; text-align: center; color: var(--ink-muted); }
+  .ex-empty h3 { margin: 12px 0 4px; color: var(--ink); font: var(--weight-title) 15px/22px var(--font-sans); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var R = window.RDN, h = React.createElement;
+var NAV = [
+  { section: "Visão geral" },
+  { id: "painel", label: "Painel", icon: "chart-no-axes-column" },
+  { section: "Operação" },
+  { id: "financeiro", label: "Financeiro", icon: "wallet", children: [
+    { id: "pagar", label: "Contas a pagar", badge: 12 }, { id: "receber", label: "Contas a receber" }, { id: "fluxo", label: "Fluxo de caixa" } ] },
+  { id: "clientes", label: "Clientes", icon: "users", children: [ { id: "carteira", label: "Carteira" }, { id: "contratos", label: "Contratos" } ] },
+  { id: "projetos", label: "Projetos", icon: "folder-kanban", badge: 3 },
+  { section: "Sistema" },
+  { id: "config", label: "Configurações", icon: "settings" }
+];
+var LABEL = {}, PARENT = {};
+NAV.forEach(function (n) { if (n.id) { LABEL[n.id] = n.label; (n.children || []).forEach(function (c) { LABEL[c.id] = c.label; PARENT[c.id] = n.label; }); } });
+var money = function (v) { return h(R.Money, { value: v }); };
+var moneyText = function (v) { return "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2 }); };
+var ROWS = [
+  { id: 1, fornecedor: "Gráfica Aurora", doc: "NF-00481", cc: "Marketing", venc: "02/12/2026", valor: 4820.5, status: "aberto" },
+  { id: 2, fornecedor: "Nuvem Hospedagem", doc: "NF-11920", cc: "Tecnologia", venc: "28/11/2026", valor: 1290, status: "hoje" },
+  { id: 3, fornecedor: "Studio Lumen", doc: "NF-00077", cc: "Comercial", venc: "21/11/2026", valor: 15400, status: "atraso" },
+  { id: 4, fornecedor: "Papelaria Central", doc: "NF-03310", cc: "Operações", venc: "18/11/2026", valor: 362.9, status: "pago" },
+  { id: 5, fornecedor: "Locadora Via Sul", doc: "NF-20194", cc: "Operações", venc: "05/12/2026", valor: 7900, status: "aberto" },
+  { id: 6, fornecedor: "Café do Porto", doc: "NF-00912", cc: "Administrativo", venc: "28/11/2026", valor: 640, status: "hoje" }
+];
+var ST = { aberto: ["neutral", "Em aberto"], hoje: ["warning", "Vence hoje"], atraso: ["danger", "Atrasado"], pago: ["success", "Pago"] };
+var COLS = [
+  { key: "fornecedor", label: "Fornecedor", sortable: true, render: function (v) { return h("b", { style: { fontWeight: 'var(--weight-title)' } }, v); } },
+  { key: "doc", label: "Documento", muted: true, render: function (v) { return h("span", { style: { fontFamily: "var(--font-mono)", fontSize: 12 } }, v); } },
+  { key: "cc", label: "Centro de custo", muted: true },
+  { key: "venc", label: "Vencimento", sortable: true },
+  { key: "status", label: "Status", render: function (v) { return h(R.Badge, { tone: ST[v][0], dot: true }, ST[v][1]); } },
+  { key: "valor", label: "Valor", align: "right", sortable: true, render: money },
+  { key: "x", label: "", width: 48, render: function () { return h(R.IconButton, { icon: "ellipsis", label: "Ações", size: "sm" }); } }
+];
+
+function Painel() {
+  return h(React.Fragment, null,
+    h(R.PageHeader, { title: "Painel", description: "Resumo financeiro de novembro de 2026.", actions: h(React.Fragment, null, h(R.Button, { icon: "calendar" }, "Novembro 2026"), h(R.Button, { icon: "download" }, "Exportar")) }),
+    h("div", { className: "ex-kpis" },
+      h(R.KpiCard, { label: "Receita", value: "R$ 1,28 mi", delta: "+12,4%", hint: "vs. outubro", icon: "trending-up", spark: [8, 9, 9, 11, 10, 12, 14] }),
+      h(R.KpiCard, { label: "A pagar", value: "R$ 284.930", delta: "+8,2%", hint: "vs. outubro", icon: "wallet", spark: [12, 14, 13, 17, 16, 19, 22] }),
+      h(R.KpiCard, { label: "Em atraso", value: "R$ 12.410", delta: "-31%", trend: "down", hint: "vs. outubro", icon: "clock-alert", spark: [9, 8, 9, 6, 5, 4, 3] }),
+      h(R.KpiCard, { label: "Clientes ativos", value: "148", delta: "+4", hint: "no mês", icon: "users" })),
+    h("div", { className: "ex-grid" },
+      h(R.Card, { title: "Previsto x realizado", subtitle: "Últimos 6 meses", actions: h(R.Button, { variant: "ghost", size: "sm", iconRight: "arrow-right" }, "Detalhes") },
+        h(R.BarChart, { labels: ["Jun", "Jul", "Ago", "Set", "Out", "Nov"], series: [{ name: "Previsto", data: [42000, 46000, 44000, 51000, 49000, 56000] }, { name: "Realizado", data: [39000, 47000, 41000, 53000, 50000, 48000] }], formatValue: moneyText })),
+      h(R.Card, { title: "Próximos vencimentos", subtitle: "Próximos 7 dias" },
+        h("div", { className: "ex-list" }, ROWS.filter(function (r) { return r.status !== "pago"; }).slice(0, 4).map(function (r) {
+          return h("div", { className: "ex-list-row", key: r.id }, h("span", { className: "ex-ico" }, h(R.Icon, { name: "file-text", size: 16 })),
+            h("div", null, h("b", null, r.fornecedor), h("small", null, r.venc)),
+            h("div", { className: "ex-v" }, h("div", null, money(r.valor)), h(R.Badge, { tone: ST[r.status][0] }, ST[r.status][1])));
+        })))),
+    h(R.Alert, { tone: "info", title: "Fechamento do mês em 3 dias" }, "Lançamentos depois do dia 30 entram em dezembro."));
+}
+function Pagar() {
+  var t = React.useState("abertas");
+  var rows = ROWS.filter(function (r) { return t[0] === "todas" || (t[0] === "pagas" ? r.status === "pago" : t[0] === "atraso" ? r.status === "atraso" : r.status !== "pago"); });
+  return h(React.Fragment, null,
+    h(R.PageHeader, { title: "Contas a pagar", description: "Lançamentos a vencer, pagos e em atraso de todos os centros de custo.",
+      actions: h(React.Fragment, null, h(R.Button, { icon: "download" }, "Exportar"), h(R.Button, { variant: "primary", icon: "plus" }, "Nova conta")),
+      tabs: h(R.Tabs, { value: t[0], onChange: t[1], items: [{ id: "abertas", label: "Em aberto", count: 5 }, { id: "pagas", label: "Pagas", count: 1 }, { id: "atraso", label: "Em atraso", count: 1 }, { id: "todas", label: "Todas" }] }) }),
+    h(R.Card, { flush: true },
+      h("div", { className: "ex-filters" },
+        h("div", { style: { width: 280 } }, h(R.Input, { icon: "search", placeholder: "Buscar fornecedor ou documento", size: "sm" })),
+        h("div", { style: { width: 180 } }, h(R.Select, { size: "sm", placeholder: "Centro de custo", options: ["Comercial", "Marketing", "Operações", "Tecnologia"] })),
+        h("div", { style: { flex: 1 } }), h(R.Button, { variant: "ghost", size: "sm", icon: "sliders-horizontal" }, "Mais filtros")),
+      h(R.DataTable, { selectable: true, rows: rows, columns: COLS, footer: h("div", { style: { display: "flex", gap: 4 } }, h(R.IconButton, { icon: "chevron-left", label: "Anterior", size: "sm" }), h(R.IconButton, { icon: "chevron-right", label: "Próxima", size: "sm" })) })));
+}
+function Config() {
+  return h(React.Fragment, null,
+    h(R.PageHeader, { title: "Configurações", description: "Preferências da sua conta neste app.", tabs: h(R.Tabs, { items: [{ id: "perfil", label: "Perfil" }, { id: "notif", label: "Notificações" }, { id: "seg", label: "Segurança" }] }) }),
+    h(R.Card, { title: "Dados do perfil", style: { maxWidth: 720 } },
+      h("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-4) var(--space-5)" } },
+        h(R.Input, { label: "Nome", defaultValue: "Ana Souza" }), h(R.Input, { label: "E-mail", defaultValue: "ana.souza@redesign.com.br", icon: "mail" }),
+        h(R.Select, { label: "Área", options: ["Financeiro", "Comercial", "Marketing"] }), h(R.Input, { label: "Ramal", optional: true, hint: "Só números." }),
+        h("div", { style: { gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: 12, paddingTop: 4 } },
+          h(R.Switch, { label: "Receber resumo diário por e-mail", defaultChecked: true }), h(R.Checkbox, { label: "Mostrar valores em milhares (R$ mil)" })),
+        h("div", { style: { gridColumn: "1 / -1", display: "flex", justifyContent: "flex-end", gap: 8, borderTop: "1px solid var(--border)", paddingTop: "var(--space-4)" } },
+          h(R.Button, { variant: "ghost" }, "Cancelar"), h(R.Button, { variant: "primary" }, "Salvar alterações")))));
+}
+function Vazio(id) {
+  return h(React.Fragment, null, h(R.PageHeader, { title: LABEL[id] }),
+    h(R.Card, null, h("div", { className: "ex-empty" }, h(R.Icon, { name: "layout-dashboard", size: 24 }), h("h3", null, "Página de exemplo"), h("p", { style: { margin: 0 } }, "Aqui entra o conteúdo de “" + LABEL[id] + "”."))));
+}
+/* breadcrumbs follow the active page */
+function Root() {
+  var a = React.useState("painel");
+  var crumbs = PARENT[a[0]] ? [{ label: PARENT[a[0]] }, { label: LABEL[a[0]] }] : [{ label: LABEL[a[0]] }];
+  return h(R.AppShell, {
+    activeId: a[0], onNavigate: function (id) { a[1](id); }, style: { height: "100%" },
+    sidebar: { items: NAV, appName: "Financeiro", appTag: "App interno", footer: h(R.Button, { variant: "ghost", icon: "circle-help", block: true, style: { justifyContent: "flex-start" } }, "Ajuda") },
+    topbar: { breadcrumbs: crumbs, user: { name: "Ana Souza", role: "Financeiro" }, actions: h(R.IconButton, { icon: "bell", label: "Notificações" }) }
+  }, function (active) {
+    return active === "painel" ? h(Painel) : active === "pagar" ? h(Pagar) : active === "config" ? h(Config) : Vazio(active);
+  });
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Root));
+</script>
+</body>
+</html>

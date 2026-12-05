@@ -1,0 +1,27 @@
+<!-- @dsCard group="Dados" height=330 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>preview</title></head>
+<body>
+<div id="root" class="rdn-root" style="padding:24px"></div>
+<script>
+var R = window.RDN, h = React.createElement;
+var rows = [
+  { id: 1, fornecedor: 'Grafica Aurora', doc: 'NF-00481', venc: '02/12/2026', valor: 4820.5, status: 'aberto' },
+  { id: 2, fornecedor: 'Nuvem Hospedagem', doc: 'NF-11920', venc: '28/11/2026', valor: 1290, status: 'hoje' },
+  { id: 3, fornecedor: 'Studio Lumen', doc: 'NF-00077', venc: '21/11/2026', valor: 15400, status: 'atraso' },
+  { id: 4, fornecedor: 'Papelaria Central', doc: 'NF-03310', venc: '18/11/2026', valor: 362.9, status: 'pago' }
+];
+var ST = { aberto: ['neutral', 'Em aberto'], hoje: ['warning', 'Vence hoje'], atraso: ['danger', 'Atrasado'], pago: ['success', 'Pago'] };
+ReactDOM.createRoot(document.getElementById('root')).render(h(R.Card, { flush: true },
+  h(R.DataTable, { selectable: true, rows: rows, columns: [
+    { key: 'fornecedor', label: 'Fornecedor', sortable: true, render: function (v) { return h('b', { style: { fontWeight: 'var(--weight-title)' } }, v); } },
+    { key: 'doc', label: 'Documento', muted: true, render: function (v) { return h('span', { style: { fontFamily: 'var(--font-mono)', fontSize: 12 } }, v); } },
+    { key: 'venc', label: 'Vencimento', sortable: true },
+    { key: 'status', label: 'Status', render: function (v) { return h(R.Badge, { tone: ST[v][0], dot: true }, ST[v][1]); } },
+    { key: 'valor', label: 'Valor', align: 'right', sortable: true, render: function (v) { return h(R.Money, { value: v }); } },
+    { key: 'acoes', label: '', width: 48, render: function () { return h(R.IconButton, { icon: 'ellipsis', label: 'Ações', size: 'sm' }); } }
+  ] })));
+</script>
+</body>
+</html>
